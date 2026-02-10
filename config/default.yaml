@@ -1,0 +1,51 @@
+# Default configuration for ONNX Model Composition workflow
+#
+# This file defines the parameters for merging two ONNX models.
+# Override any value via command-line arguments to the compose script.
+
+# Paths to source models
+models:
+  model1_path: ""          # Path to first ONNX model (required)
+  model2_path: ""          # Path to second ONNX model (required)
+
+# Namespace prefixes to avoid name collisions
+prefixes:
+  prefix1: "m1/"           # Prefix for model 1 names
+  prefix2: "m2/"           # Prefix for model 2 names
+
+# I/O mapping — how to connect model 1 outputs to model 2 inputs
+# Each entry is a pair: [output_name_from_model1, input_name_of_model2]
+# These are the ORIGINAL names (before prefixing).
+io_map: []
+  # Example:
+  # - ["feature_out", "classifier_in"]
+  # - ["embedding", "attention_input"]
+
+# Optional: dimension expansion
+# Set to null/~ to skip, or an integer axis index
+expand_dim: ~              # e.g., 0 to add batch dimension
+
+# Optional: filter composed model inputs/outputs
+# Leave empty to include all unconnected inputs/outputs
+filter_inputs: []          # Explicit list of input names to keep
+filter_outputs: []         # Explicit list of output names to keep
+
+# Output settings
+output:
+  path: "composed_model.onnx"    # Output file path
+  save_external_data: false       # Save large tensors to separate file
+  external_data_file: ~           # Name of external data file
+
+# Validation settings
+validation:
+  full_check: true               # Run full validation including shape inference
+  run_shape_inference: false     # Produce shape-inferred output model
+
+# Composed model metadata
+metadata:
+  name: ~                        # Graph name (auto-generated if null)
+  doc_string: ~                  # Graph docstring
+  producer_name: "onnx.compose.merge_models"
+  producer_version: "1.0"
+  domain: ""
+  model_version: 1
